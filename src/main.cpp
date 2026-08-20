@@ -177,8 +177,8 @@ struct MutexWatershed {
     }
 
     void fast_2d_set_bounds(){
-        xt::view(bounds, xt::range(0, image_shape(0)-1, int64_t(dam_stride(0))),
-                         xt::range(0, image_shape(1)-1, int64_t(dam_stride(1))),
+        xt::view(bounds, xt::range(0, image_shape(0), int64_t(dam_stride(0))),
+                         xt::range(0, image_shape(1), int64_t(dam_stride(1))),
                          xt::all()) = 1;
 
         xt::view(bounds, xt::all(),
@@ -199,9 +199,9 @@ struct MutexWatershed {
 
     void fast_3d_set_bounds(){
 
-        xt::view(bounds, xt::range(0, image_shape(0)-1, int64_t(dam_stride(0))),
-                         xt::range(0, image_shape(1)-1, int64_t(dam_stride(1))),
-                         xt::range(0, image_shape(2)-1, int64_t(dam_stride(2))),
+        xt::view(bounds, xt::range(0, image_shape(0), int64_t(dam_stride(0))),
+                         xt::range(0, image_shape(1), int64_t(dam_stride(1))),
+                         xt::range(0, image_shape(2), int64_t(dam_stride(2))),
                          xt::all()) = 1;
 
         xt::view(bounds, xt::all(),

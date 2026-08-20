@@ -29,6 +29,20 @@ from skimage.morphology import binary_dilation
 import time
 
 
+def test_repulsive_edge_on_last_row_is_within_bounds():
+    # Both channels point one column to the left. That move is valid from the
+    # middle column of every row, including the last row.
+    watershed = mws.MutexWatershed(
+        np.asarray([3, 3], dtype=np.int64),
+        np.asarray([[0, -1], [0, -1]], dtype=np.int64),
+        1,
+        np.asarray([1, 1], dtype=np.uint64),
+    )
+
+    # Position 7 is (row=2, column=1), so its [0, -1] neighbor exists.
+    assert watershed.check_bounds(7, 1)
+
+
 def get_tolerace_mask(target_labels, tollerance, image_shape):
     # compute_boundary_mask
     mask = np.zeros(image_shape)
